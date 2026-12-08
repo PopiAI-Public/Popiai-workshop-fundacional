@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+apps/backend/dist/
+apps/frontend/.next/
+apps/frontend/out/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage/
+
+# Generated test and local review artifacts
+apps/frontend/test-results/
+apps/frontend/playwright-report/
+tmp/
+output/
+
+# Next.js generated types
+next-env.d.ts

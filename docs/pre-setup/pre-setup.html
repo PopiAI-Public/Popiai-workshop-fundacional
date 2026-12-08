@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Popi AI — Pre-setup del Workshop Fundacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface-100:#F6F2EC;--surface-200:#ECE6DD;--surface-300:#E0D8CC;
+    --ink:#141210;--ink-muted:#5E564E;--line:#D4CABD;
+    --popi:#8B6CFF;--popi-text:#5B3FD9;--popi-soft:#C9A6FF;
+    --night:#0D0C0B;--bone:#F6F2EC;--sun:#FFB627;--mente:#5FD4C4;
+    --success:#1E7A52;--danger:#C62828;
+    --font-display:Archivo,"Arial Narrow",system-ui,sans-serif;
+    --font-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--surface-100);color:var(--ink);font-family:var(--font-sans);font-size:10.5pt;line-height:1.5;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;min-height:297mm;padding:14mm 17mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+  .page:last-child{page-break-after:auto}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8mm}
+  .logo{font-family:var(--font-display);font-weight:800;letter-spacing:-0.02em;font-size:15pt}
+  .logo span{color:var(--popi-text)}
+  .topbar .meta{font-size:8.5pt;color:var(--ink-muted)}
+
+  .eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--popi-text);margin:0 0 3mm}
+  h1{font-family:var(--font-display);font-weight:800;font-size:31pt;line-height:1.02;letter-spacing:-0.02em;margin:0 0 5mm}
+  h1 em,h2 em{font-style:normal;color:var(--popi-text)}
+  .lead{font-size:12.5pt;line-height:1.5;color:var(--ink-muted);max-width:150mm;margin:0 0 6mm}
+  h2{font-family:var(--font-display);font-weight:700;font-size:17pt;letter-spacing:-0.01em;margin:0 0 3.5mm;display:flex;align-items:baseline;gap:3mm}
+  h2 .num{font-family:var(--font-display);font-weight:800;color:var(--popi-text);font-size:13pt}
+  h3{font-size:11pt;font-weight:700;margin:0 0 1.5mm}
+  p{margin:0 0 2.5mm}
+  section{margin-bottom:8mm}
+  .muted{color:var(--ink-muted)}
+  .small{font-size:9pt}
+
+  code,.cmd{font-family:var(--font-mono);font-size:9pt}
+  code{background:var(--surface-300);padding:.2mm 1.4mm;border-radius:4px}
+  .cmd{display:block;background:var(--night);color:var(--bone);padding:2.6mm 3.5mm;border-radius:8px;margin:1.5mm 0 3mm;white-space:pre-wrap;line-height:1.55}
+  .cmd .c{color:#A89F95}
+
+  /* Hero con el motivo del amanecer */
+  .hero{display:grid;grid-template-columns:1fr 46mm;gap:8mm;align-items:start}
+  .sunrise{position:relative;height:56mm}
+  .sunrise .block{position:absolute;left:0;top:0;width:12mm;height:56mm;background:var(--popi);border-radius:12px}
+  .sunrise svg{position:absolute;left:14mm;top:6mm}
+
+  /* Resumen */
+  .summary{background:var(--surface-200);border-radius:12px;padding:5mm 6mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}
+  .summary h3{grid-column:1/-1;margin-bottom:1.5mm}
+  .check{display:flex;gap:2.5mm;align-items:flex-start;font-size:10pt}
+  .check .box{flex:0 0 4mm;height:4mm;border:1.5px solid var(--ink);border-radius:3px;margin-top:.8mm}
+
+  .callout{border-left:3px solid var(--sun);background:#FFF4DC;border-radius:0 12px 12px 0;padding:3.5mm 5mm;margin:5mm 0 0}
+  .callout strong{display:block;margin-bottom:.8mm}
+  .callout.popi{border-left-color:var(--popi);background:#EEE8FF}
+
+  table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  th{text-align:left;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:700;padding:0 2mm 1.8mm;border-bottom:1.5px solid var(--ink)}
+  td{padding:1.7mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{font-weight:700;white-space:nowrap}
+
+  .badge{display:inline-block;font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.6mm 2.2mm;border-radius:999px;vertical-align:middle;margin-left:1.5mm}
+  .badge.sun{background:var(--sun);color:var(--night)}
+  .badge.mente{background:var(--mente);color:var(--night)}
+  .badge.neutral{background:var(--surface-300);color:var(--ink)}
+
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .tool{background:var(--surface-200);border-radius:12px;padding:4mm}
+  .tool h3{font-size:10.5pt}
+  .tool .cmd{font-size:7.6pt;padding:2mm 2.6mm;margin:1.5mm 0}
+  .tool p{font-size:8.6pt;color:var(--ink-muted);margin:0 0 1.5mm}
+
+  .steps{counter-reset:s}
+  .step{display:grid;grid-template-columns:9mm 1fr;gap:3mm;margin-bottom:4mm}
+  .step::before{counter-increment:s;content:counter(s);font-family:var(--font-display);font-weight:800;font-size:12pt;
+    width:8mm;height:8mm;border-radius:999px;background:var(--popi);color:var(--night);display:flex;align-items:center;justify-content:center}
+
+  .domains{columns:2;column-gap:8mm;font-size:9pt;margin:2mm 0 0;padding:0;list-style:none}
+  .domains li{padding:1.2mm 0;border-bottom:1px solid var(--line);break-inside:avoid}
+  .domains code{background:none;padding:0;font-weight:600}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .card{background:var(--surface-200);border-radius:12px;padding:4.5mm 5mm}
+
+  .footer{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:2.5mm}
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<div class="page">
+  <div class="topbar">
+    <div class="logo">Popi <span>AI</span></div>
+    <div class="meta">Workshop Fundacional · Desarrollo con AI Agents</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Antes del viernes 11 de diciembre</p>
+      <h1>Deja tu portátil <em>listo</em> para el workshop</h1>
+      <p class="lead">Dedica unos 30–45 minutos esta semana. Así el viernes empezamos directamente a construir con agentes y no perdemos la mañana instalando cosas.</p>
+    </div>
+    <div class="sunrise" aria-hidden="true">
+      <div class="block"></div>
+      <svg width="34mm" height="56mm" viewBox="0 0 128 212">
+        <circle cx="64" cy="150" r="96" fill="none" stroke="#8B6CFF" stroke-width="8"/>
+        <circle cx="64" cy="150" r="72" fill="none" stroke="#8B6CFF" stroke-width="8"/>
+        <path d="M16 150 a48 48 0 0 1 96 0 z" fill="#FFB627"/>
+        <rect x="0" y="150" width="128" height="62" rx="10" fill="#141210"/>
+        <rect x="40" y="176" width="48" height="12" rx="6" fill="#5FD4C4"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="summary">
+    <h3>Tu checklist en un vistazo</h3>
+    <div class="check"><span class="box"></span><span>Portátil con <strong>8 GB de RAM</strong> (mejor 16)</span></div>
+    <div class="check"><span class="box"></span><span><strong>Git</strong> instalado</span></div>
+    <div class="check"><span class="box"></span><span><strong>Node.js 24 LTS</strong> (vale 22+)</span></div>
+    <div class="check"><span class="box"></span><span><strong>Docker Desktop</strong> arrancado</span></div>
+    <div class="check"><span class="box"></span><span><strong>Python 3.8+</strong> para el script</span></div>
+    <div class="check"><span class="box"></span><span><strong>Agente de IA</strong> con sesión iniciada</span></div>
+    <div class="check"><span class="box"></span><span>Repositorio <strong>clonado</strong></span></div>
+    <div class="check"><span class="box"></span><span>Script de requisitos <strong>todo en verde</strong></span></div>
+  </div>
+
+  <div class="callout">
+    <strong>Si trabajas en un portátil de empresa, habla con IT esta semana</strong>
+    Los bloqueos de red (dominios, proxy) y los permisos para instalar Docker son lo que más tiempo nos hace perder el día del curso. En la página 3 tienes la lista de dominios para pasársela tal cual.
+  </div>
+
+  <section style="margin-top:6mm">
+    <h2><span class="num">01</span> Software que necesitas</h2>
+    <table>
+      <thead><tr><th>Herramienta</th><th>Versión</th><th>Cómo comprobarlo</th><th>Dónde conseguirlo</th></tr></thead>
+      <tbody>
+        <tr><td>Git</td><td>Cualquiera reciente</td><td><code>git --version</code></td><td>git-scm.com/downloads</td></tr>
+        <tr><td>Node.js + npm</td><td>24 LTS <span class="muted">(mín. 22)</span></td><td><code>node --version</code></td><td>nodejs.org · o con nvm / fnm</td></tr>
+        <tr><td>Docker</td><td>Desktop reciente, con Compose v2</td><td><code>docker compose version</code></td><td>docker.com/products/docker-desktop</td></tr>
+        <tr><td>Python</td><td>3.8 o superior</td><td><code>python3 --version</code></td><td>python.org <span class="muted">(en macOS y Linux suele venir)</span></td></tr>
+        <tr><td>Agente de IA</td><td>Uno de los tres</td><td><code>claude --version</code></td><td>Ver sección 02</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:3mm"><strong>Windows:</strong> Docker Desktop necesita WSL 2 (el instalador te lo ofrece). En Windows usa <code>python</code> en lugar de <code>python3</code>. &nbsp;·&nbsp; <strong>Linux:</strong> instala Docker Engine y el plugin <code>docker-compose-plugin</code>.</p>
+  </section>
+
+  <div class="footer"><span>Popi AI · Pre-setup Workshop Fundacional</span><span>1 / 4</span></div>
+</div>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<div class="page">
+  <div class="topbar">
+    <div class="logo">Popi <span>AI</span></div>
+    <div class="meta">Workshop Fundacional · Desarrollo con AI Agents</div>
+  </div>
+
+  <section>
+    <h2><span class="num">02</span> Elige tu agente de IA</h2>
+    <p>Puedes usar el que prefieras: el repositorio está preparado para los tres. Las demos las haremos con <strong>Claude Code</strong> y te iremos indicando el equivalente en los demás. Lo importante: que esté <strong>instalado y con la sesión iniciada</strong> antes del viernes.</p>
+    <div class="tools">
+      <div class="tool">
+        <h3>Claude Code <span class="badge mente">Demos</span></h3>
+        <p>macOS, Linux o WSL:</p>
+        <span class="cmd">curl -fsSL https://claude.ai/install.sh | bash</span>
+        <p>Windows (PowerShell):</p>
+        <span class="cmd">irm https://claude.ai/install.ps1 | iex</span>
+        <p>Inicia sesión ejecutando <code>claude</code>. Necesitas un plan Pro, Max, Team o Enterprise, o una cuenta de Claude Console.</p>
+      </div>
+      <div class="tool">
+        <h3>Codex CLI</h3>
+        <p>Cualquier sistema:</p>
+        <span class="cmd">npm install -g @openai/codex</span>
+        <p>Inicia sesión ejecutando <code>codex</code> con tu cuenta de ChatGPT o una API key de OpenAI.</p>
+      </div>
+      <div class="tool">
+        <h3>GitHub Copilot CLI</h3>
+        <p>Cualquier sistema:</p>
+        <span class="cmd">npm install -g @github/copilot</span>
+        <p>Inicia sesión ejecutando <code>copilot</code> con tu cuenta de GitHub. Necesitas una suscripción activa a Copilot.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Clona el repositorio y comprueba tu equipo</h2>
+    <div class="steps">
+      <div class="step"><div>
+        <h3>Clona el repositorio del workshop</h3>
+        <span class="cmd">git clone https://github.com/PopiAI-Public/Popiai-workshop-fundacional.git
+cd Popiai-workshop-fundacional</span>
+        <p class="small muted">¿Usas SSH? <code>git@github.com:PopiAI-Public/Popiai-workshop-fundacional.git</code></p>
+      </div></div>
+
+      <div class="step"><div>
+        <h3>Lanza el script de requisitos desde la raíz del proyecto</h3>
+        <span class="cmd"><span class="c"># macOS / Linux</span>
+python3 scripts/check-requirements.py
+
+<span class="c"># Windows</span>
+python scripts\check-requirements.py</span>
+        <p class="small">Comprueba RAM, acceso a los dominios, Git, Node, npm, Docker (y que esté arrancado) y tu agente de IA. También puedes pedirle a tu agente que lo localice y lo ejecute. Objetivo: <strong>todo en verde</strong>.</p>
+      </div></div>
+
+    </div>
+  </section>
+
+  <div class="footer"><span>Popi AI · Pre-setup Workshop Fundacional</span><span>2 / 4</span></div>
+</div>
+
+<!-- ============================ PÁGINA 3 ============================ -->
+<div class="page">
+  <div class="topbar">
+    <div class="logo">Popi <span>AI</span></div>
+    <div class="meta">Workshop Fundacional · Desarrollo con AI Agents</div>
+  </div>
+
+  <section>
+    <div class="steps" style="counter-reset:s 2">
+      <div class="step"><div>
+        <h3>Descarga la imagen de la base de datos</h3>
+        <span class="cmd">docker pull mongo:7</span>
+        <p class="small muted">Son unos cientos de MB. Mejor bajarla en casa que con la wifi del día del curso.</p>
+      </div></div>
+
+      <div class="step"><div>
+        <h3>Opcional: deja el proyecto arrancando en local <span class="badge neutral">Un paso más</span></h3>
+        <span class="cmd"><span class="c"># macOS / Linux</span>
+npm run setup     <span class="c"># instala dependencias y levanta MongoDB</span>
+npm run verify    <span class="c"># comprueba que todo responde</span>
+
+<span class="c"># Windows</span>
+python scripts\setup.py
+python scripts\verify.py</span>
+        <p class="small">Después, en dos terminales: <code>npm run start:backend</code> y <code>npm run start:frontend</code>. Si en <code>http://localhost:3001/api/health</code> ves <code>{"status":"ok"}</code> y <code>http://localhost:3000</code> carga, estás listo.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Para IT: red y puertos</h2>
+    <p>Si tu portátil pasa por la red de la empresa, comprueba que hay acceso <strong>HTTPS (puerto 443)</strong> a estos dominios. Si hay un proxy con inspección SSL, suele romper npm y Docker: pide una excepción para ellos.</p>
+    <ul class="domains">
+      <li><code>github.com</code> — clonar el material</li>
+      <li><code>*.githubusercontent.com</code> — contenido de GitHub</li>
+      <li><code>registry.npmjs.org</code> — dependencias npm</li>
+      <li><code>nodejs.org</code> — Node.js</li>
+      <li><code>hub.docker.com</code> — imágenes Docker</li>
+      <li><code>*.docker.io</code> — registro Docker</li>
+      <li><code>api.anthropic.com</code> — Claude Code</li>
+      <li><code>claude.ai</code> — Claude Code (inicio de sesión)</li>
+    </ul>
+    <p class="small muted" style="margin-top:3mm">Si usas Codex, añade <code>chatgpt.com</code>, <code>auth.openai.com</code> y <code>api.openai.com</code>. Si usas Copilot, <code>api.githubcopilot.com</code>.</p>
+    <p class="small">El proyecto usa en local los puertos <strong>3000</strong> (web), <strong>3001</strong> (API) y <strong>27017</strong> (MongoDB). Si ya tienes algo usándolos, páralo antes del workshop.</p>
+    <p class="small muted">Docker Desktop requiere licencia de pago en empresas de más de 250 empleados o 10 M$ de facturación. Si es tu caso, confírmalo con IT.</p>
+  </section>
+
+  <div class="footer"><span>Popi AI · Pre-setup Workshop Fundacional</span><span>3 / 4</span></div>
+</div>
+
+<!-- ============================ PÁGINA 4 ============================ -->
+<div class="page">
+  <div class="topbar">
+    <div class="logo">Popi <span>AI</span></div>
+    <div class="meta">Workshop Fundacional · Desarrollo con AI Agents</div>
+  </div>
+
+  <section>
+    <h2><span class="num">05</span> Si algo sale en rojo</h2>
+    <table>
+      <thead><tr><th>Síntoma</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>Docker daemon no responde</td><td>Abre Docker Desktop y espera a que ponga «Running». En Linux: <code>sudo systemctl start docker</code>.</td></tr>
+        <tr><td>Sin acceso a un dominio</td><td>Es la red: pásale a IT la lista de la sección 04. Prueba también fuera de la VPN.</td></tr>
+        <tr><td>Node.js antiguo</td><td>Instala Node 24 LTS desde nodejs.org o con <code>nvm install 24</code> (en Windows, nvm-windows o fnm).</td></tr>
+        <tr><td>Ninguna herramienta de IA</td><td>Instala una de la sección 02 y abre una terminal nueva para que se cargue el comando.</td></tr>
+        <tr><td>Puerto 27017 ocupado</td><td>Tienes otro MongoDB arrancado. Páralo con <code>docker ps</code> y <code>docker stop &lt;nombre&gt;</code>.</td></tr>
+        <tr><td>Fallo de permisos en npm</td><td>No uses <code>sudo</code>. Instala Node con nvm o fnm para que los paquetes globales vayan a tu usuario.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="callout popi">
+    <strong>¿Alguna duda antes del workshop?</strong>
+    Responde al correo de la convocatoria y te ayudamos. Mejor resolverlo esta semana que el mismo viernes.
+  </div>
+
+  <div class="footer"><span>Popi AI · Pre-setup Workshop Fundacional</span><span>4 / 4</span></div>
+</div>
+
+</body>
+</html>
